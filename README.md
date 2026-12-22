@@ -1,6 +1,6 @@
-# QuickWallet
+[English](README_EN.md)
 
-简体中文 | [English](README_EN.md)
+# QuickWallet
 
 QuickWallet 是一个适用于 HyperOS 4 的 LSPosed 模块，用于将双击电源键的快捷操作替换为打开 Google 钱包。
 
