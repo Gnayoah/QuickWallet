@@ -22,13 +22,6 @@ It works when the screen is on, off, or locked.
 
 QuickWallet primarily Hooks methods related to power button shortcuts within `system_server` to override their default behavior.
 
-| Hook Target | Function |
-| --- | --- |
-| `MiuiSingleKeyRule` / `PowerKeyRule` | Intercepts `getFunction("double_click_power_key")` to modify the double-press power button shortcut |
-| `ShortCutActionsUtils.launchDefaultWallet` | Intercepts the default wallet launch method and redirects it to Google Wallet |
-| `ActivityRecord.canShowWhenLocked` | Allows the Google Wallet payment screen to appear over the lock screen |
-| `PhoneWindowManager.powerPress` | Provides compatibility with AOSP power button handling by detecting double-press actions and launching Google Wallet |
-
 The module first attempts to launch Google Wallet's `PresentationModeActivity` to display the payment cards screen directly.
 
 If this Activity is unavailable in the installed Google Wallet version, the module falls back to the app's default launch Activity.
@@ -61,11 +54,3 @@ Common log messages:
 This project is intended for educational and technical research purposes only. It is not officially affiliated with Google, Xiaomi, or the LSPosed project.
 
 The module Hooks system framework components, and compatibility may vary across devices and system versions. Please evaluate the potential risks before using it.
-
-## License
-
-This project is licensed under the [GNU General Public License v3.0 (GPL-3.0)](https://www.gnu.org/licenses/gpl-3.0.html).
-
-## Acknowledgements
-
-This project was developed with AI assistance from Claude and OpenAI Codex.

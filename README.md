@@ -22,13 +22,6 @@ HyperOS 默认只允许将双击电源键设置为启动相机或小米钱包。
 
 模块主要 Hook `system_server` 中与电源键快捷操作相关的方法，并修改其原有行为。
 
-| Hook 位置 | 功能 |
-| --- | --- |
-| `MiuiSingleKeyRule` / `PowerKeyRule` | 拦截 `getFunction("double_click_power_key")`，修改双击电源键对应的快捷操作 |
-| `ShortCutActionsUtils.launchDefaultWallet` | 拦截系统默认钱包启动方法，改为启动 Google 钱包 |
-| `ActivityRecord.canShowWhenLocked` | 允许 Google 钱包的付款页面显示在锁屏上方 |
-| `PhoneWindowManager.powerPress` | 兼容 AOSP 电源键处理逻辑，在检测到双击操作时启动 Google 钱包 |
-
 模块会优先尝试启动 Google 钱包的 `PresentationModeActivity`，以直接显示付款卡片页面。
 
 如果当前 Google 钱包版本不存在该 Activity，则回退到应用默认启动入口。
@@ -61,11 +54,3 @@ QuickWallet: com.android.server.policy.PhoneWindowManager powerPress hooked x1
 本项目仅用于学习和技术研究，与 Google、小米及 LSPosed 项目无官方关联。
 
 模块涉及系统框架 Hook，不同设备和系统版本可能存在兼容性问题。使用前请自行评估风险。
-
-## 开源许可
-
-本项目基于 [GNU General Public License v3.0 (GPL-3.0)](https://www.gnu.org/licenses/gpl-3.0.html) 开源。
-
-## 致谢
-
-本项目的开发由 Claude 和 OpenAI Codex 提供 AI 辅助支持。
