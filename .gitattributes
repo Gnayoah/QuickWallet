@@ -1,0 +1,5 @@
+# Exclude Gradle build outputs and caches from GitHub language statistics.
+build/** linguist-generated=true
+**/build/** linguist-generated=true
+.gradle/** linguist-generated=true
+**/.gradle/** linguist-generated=true
